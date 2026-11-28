@@ -97,7 +97,7 @@ export function SettingsPage() {
   const canSave = hasChanges && !saveMutation.isPending && Boolean(username.trim()) && !error;
 
   return (
-    <div className="mx-auto max-w-6xl w-full bg-[var(--color-canvas)]/100 space-y-10 px-4 py-12 sm:px-6 lg:px-8 min-h-screen">
+    <div className="mx-auto max-w-6xl w-full space-y-10 px-4 py-12 sm:px-6 lg:px-8 min-h-screen">
 
       <div className="space-y-8 rounded-2xl border border-white/10 bg-[var(--color-surface)]/50 p-6 shadow-xl">
         <section>

@@ -1,5 +1,3 @@
-import { THEATRE_SHELVED } from "@/theatre/shelf";
-
 type MainContentLayoutOptions = {
   bodyFocusMode: boolean;
   snapReveal: boolean;
@@ -25,8 +23,8 @@ export function buildMainContentClassName({
 }: MainContentLayoutOptions): string {
   const visibility = [
     "player-shell-transition px-2 play-focus-content flex-1 min-h-0 min-w-0 overflow-x-clip md:px-8 flex flex-col",
-    // Shelved theatre: let the song-art background layer show through the page.
-    THEATRE_SHELVED ? "bg-transparent" : "bg-[var(--color-canvas)]",
+    // Paint the entire viewport, including gutters and short-page empty space.
+    "bg-[var(--color-canvas)]/80",
     bodyFocusMode ? "is-play-focus-hidden" : "",
     snapReveal ? "is-play-focus-revealing" : "",
     contentInputGuarded ? "is-play-focus-input-guarded" : "",

@@ -121,7 +121,7 @@ export function ArtistProfileView({
       endLabel="artists"
       isRefreshing={isRefreshing}
     >
-      <div className="mx-auto w-full min-w-0 max-w-7xl overflow-x-clip bg-[var(--color-canvas)]/90 pb-4">
+      <div className="mx-auto w-full min-w-0 max-w-7xl overflow-x-clip pb-4">
         <div className="px-4 py-2">
           <BrowseBreadcrumbs crumbs={browseCrumbs} />
         </div>

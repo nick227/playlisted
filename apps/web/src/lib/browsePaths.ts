@@ -8,12 +8,12 @@ export const GENRES_PATH = "/genres";
 export const ARTISTS_PATH = "/artists";
 export const PLAYLISTS_PATH = "/playlists";
 
-/** Shared max-width for browse breadcrumbs and collection content. Translucent while the song-art background is on. */
-export const BROWSE_LAYOUT_CLASS = `mx-auto bg-black/50 w-full min-w-0 max-w-7xl shrink-0 overflow-x-clip bg-[var(--color-canvas)]/100 px-4 py-2`;
+/** Shared content width; AppShell owns the full-viewport translucent backdrop. */
+export const BROWSE_LAYOUT_CLASS = `mx-auto w-full min-w-0 max-w-7xl shrink-0 overflow-x-clip px-4 py-2`;
 
 /** Wider layout for the library feed root. */
 export const LIBRARY_FEED_LAYOUT_CLASS =
-  "mx-auto w-full min-w-0 max-w-8xl px-4 py-6 sm:px-6 md:py-8 lg:px-8 shrink-0 overflow-x-clip bg-[var(--color-canvas)]/80";
+  "mx-auto w-full min-w-0 max-w-8xl px-4 py-6 sm:px-6 md:py-8 lg:px-8 shrink-0 overflow-x-clip";
 
 /** Artist profile breadcrumbs align with the wider profile layout below. */
 export const ARTIST_PROFILE_LAYOUT_CLASS = "mx-auto max-w-7xl";
