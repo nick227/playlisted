@@ -7,11 +7,11 @@ type MainContentLayoutOptions = {
 };
 
 export function isRadioShellActive(
-  radioPlaying: boolean,
+  hasRadioPlaybackSession: boolean,
   hasRadioNowPlaying: boolean,
   radioUiMounted: boolean,
 ): boolean {
-  return radioPlaying && hasRadioNowPlaying && !radioUiMounted;
+  return hasRadioPlaybackSession && hasRadioNowPlaying && !radioUiMounted;
 }
 
 export function buildMainContentClassName({

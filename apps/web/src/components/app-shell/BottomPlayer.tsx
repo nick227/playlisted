@@ -33,7 +33,7 @@ const playerFooterClass =
   "fixed inset-x-0 bottom-0 z-[10000] w-full isolate overflow-visible border-t border-[var(--color-border)] bg-[var(--color-canvas-alt)] pb-[env(safe-area-inset-bottom,0px)] md:pb-0";
 
 const playerBodyClass =
-  "relative flex h-[var(--spacing-player-mobile)] w-full min-w-0 max-w-full items-center gap-3 px-4 py-2.5 md:h-[var(--spacing-player)] md:px-4 md:py-2";
+  "relative grid h-[var(--spacing-player-mobile)] w-full min-w-0 max-w-full grid-cols-[1fr_auto_1fr] grid-rows-[auto_48px] items-center gap-x-3 gap-y-2 px-4 py-3 md:flex md:h-[var(--spacing-player)] md:gap-3 md:px-4 md:py-2";
 
 type BottomPlayerProps = {
   collapsedByFocusLane?: boolean;
@@ -57,6 +57,7 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
   } = useAudioPlayer();
   const {
     playing: radioPlaying,
+    hasPlaybackSession: hasRadioPlaybackSession,
     nowPlaying: radioNowPlaying,
     audioRef: radioAudioRef,
     radioUiMounted,
@@ -68,7 +69,7 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
   const [radioCurrentTime, setRadioCurrentTime] = useState(0);
 
   const radioShellActive =
-    isRadioShellActive(radioPlaying, Boolean(radioNowPlaying), radioUiMounted);
+    isRadioShellActive(hasRadioPlaybackSession, Boolean(radioNowPlaying), radioUiMounted);
   const radioDisplayTrack = useMemo<PlayerDisplayTrack | null>(() => {
     if (!radioShellActive || !radioNowPlaying) return null;
     return {
@@ -107,7 +108,7 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
   const shellIsPlaying = radioDisplayTrack
     ? radioPlaying
     : dismiss && !currentTrack ? false : isPlaying;
-  const progress = shellDuration > 0 ? (shellCurrentTime / shellDuration) * 100 : 0;
+  const progress = shellDuration > 0 ? Math.max(0, Math.min(100, (shellCurrentTime / shellDuration) * 100)) : 0;
   const sitePlayerActive = Boolean(currentTrack ?? dismiss?.track);
   const showQueueControls = sitePlayerActive && !playerBarExiting;
 
@@ -162,7 +163,8 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
       className={`${playerFooterClass}${playerBarExiting ? " bottom-player--exit pointer-events-none" : ""}${
         collapsedByFocusLane ? " bottom-player--focus-collapsed" : ""
       }`}
-      aria-hidden={playerBarExiting}
+      aria-hidden={playerBarExiting || collapsedByFocusLane}
+      inert={playerBarExiting || collapsedByFocusLane}
     >
       <div
         className={`bottom-player__surface overflow-visible${playerBarExiting ? " bottom-player__surface--exit" : ""}`}
@@ -170,6 +172,9 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
         <div
           className="absolute inset-x-0 top-0 h-0.5 bg-[var(--color-surface-elevated)]"
           role="progressbar"
+          aria-label="Playback progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
           aria-valuenow={progress}
         >
           <div
@@ -181,8 +186,8 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
           className={`bottom-player__body ${playerBodyClass}`}
           aria-hidden={collapsedByFocusLane}
         >
-          <div className="bottom-player__section bottom-player__section--track group/card flex min-w-0 flex-1 items-center gap-3 md:max-w-[calc(50%-6rem)]">
-            <div className="relative h-10 w-10 shrink-0 md:h-12 md:w-12">
+          <div className="bottom-player__section bottom-player__section--track group/card col-span-3 flex min-w-0 flex-1 items-center gap-3 md:max-w-[calc(50%-6rem)]">
+            <div className="relative h-12 w-12 shrink-0">
               {displayTrack.artworkUrl ? (
                 <img
                   src={displayTrack.artworkUrl}
@@ -192,19 +197,6 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
               ) : (
                 <div className="h-full w-full rounded" style={artStyle} />
               )}
-              <button
-                type="button"
-                onClick={radioDisplayTrack ? () => void toggleRadioPlayback() : togglePlay}
-                aria-label={shellIsPlaying ? "Pause" : "Play"}
-                className="absolute inset-0 grid place-items-center rounded bg-black/35 text-white transition hover:bg-black/45 md:hidden"
-                disabled={playerBarExiting}
-              >
-                {shellIsPlaying ? (
-                  <Pause size={17} fill="currentColor" />
-                ) : (
-                  <Play size={17} fill="currentColor" className="ml-0.5" />
-                )}
-              </button>
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex w-full min-w-0 items-center justify-between gap-2 md:justify-start">
@@ -212,17 +204,17 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
                   {songHref ? (
                     <Link
                       to={songHref}
-                      className="block min-w-0 flex-1 cursor-pointer truncate pr-1 text-[15px] font-medium leading-[1.05] text-white hover:underline md:pr-0 md:text-sm md:leading-5"
+                      className="block min-w-0 flex-1 cursor-pointer truncate pr-1 text-[15px] font-medium leading-5 text-white hover:underline md:pr-0 md:text-sm md:leading-5"
                     >
                       {displayTrack.title}
                     </Link>
                   ) : (
-                    <p className="min-w-0 flex-1 truncate pr-1 text-[15px] font-medium leading-[1.05] text-white md:pr-0 md:text-sm md:leading-5">
+                    <p className="min-w-0 flex-1 truncate pr-1 text-[15px] font-medium leading-5 text-white md:pr-0 md:text-sm md:leading-5">
                       {displayTrack.title}
                     </p>
                   )}
                   <FavoriteHeartButton
-                    className="h-7 w-7 shrink-0 cursor-pointer self-center"
+                    className="h-11 w-11 shrink-0 cursor-pointer self-center md:h-7 md:w-7"
                     target="recording"
                     id={displayTrack.id}
                     variant="inline"
@@ -268,8 +260,8 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
               ) : null}
             </div>
           </div>
-          <div className="bottom-player__section bottom-player__section--controls bottom-player__controls-desktop">
-            <div className="flex items-center gap-3">
+          <div className="bottom-player__section bottom-player__section--controls bottom-player__controls">
+            <div className="flex items-center gap-2 md:gap-3">
               {showQueueControls ? (
                 <button type="button" onClick={playPrevious} className="bottom-player__transport-button" aria-label="Previous song">
                   <SkipBack size={18} />
@@ -299,7 +291,7 @@ export function BottomPlayer({ collapsedByFocusLane = false }: BottomPlayerProps
               )}
             </div>
           </div>
-          <div className="bottom-player__section bottom-player__section--actions bottom-player__actions-desktop">
+          <div className="bottom-player__section bottom-player__section--actions bottom-player__actions">
             <VerticalVolumeControl
               volume={volume}
               onVolumeChange={setVolume}

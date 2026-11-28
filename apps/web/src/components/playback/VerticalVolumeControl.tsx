@@ -32,12 +32,12 @@ export function VerticalVolumeControl({
     ? "focus-lane__volume-shell"
     : isRadio
       ? "h-10 w-10"
-      : "h-8 w-8 md:h-9 md:w-9";
+      : "h-11 w-11 md:h-9 md:w-9";
   const buttonClass = isFocusLane
     ? "focus-lane__reaction relative z-10"
     : isRadio
       ? "relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-text-muted)] transition hover:bg-white/[0.06] hover:text-white"
-      : "relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/5 text-[var(--color-text-muted)] transition hover:bg-white/10 hover:text-white md:h-9 md:w-9";
+      : "relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/5 text-[var(--color-text-muted)] transition hover:bg-white/10 hover:text-white md:h-9 md:w-9";
 
   const popoverClass = isFocusLane
     ? "focus-lane__volume-popover -translate-x-1/2"
@@ -65,6 +65,8 @@ export function VerticalVolumeControl({
         aria-hidden="true"
       />
       <div
+        inert={!popoverOpen}
+        aria-hidden={!popoverOpen}
         className={`${popoverClass} ${
           popoverOpen
             ? "pointer-events-auto translate-y-0 opacity-100"

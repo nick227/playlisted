@@ -48,7 +48,7 @@ export function AppShell({ children }: AppShellProps) {
   } = usePlaybackFocusTrack();
 
   const { playerShellActive, currentTrack, togglePlay, skipNextTrack, playPreviousTrack } = useAudioPlayer();
-  const { radioUiMounted, togglePlayback: toggleRadioPlayback, skipRadioTrack } = useRadioPlayer();
+  const { hasPlaybackSession: hasRadioPlaybackSession, radioUiMounted, togglePlayback: toggleRadioPlayback, skipRadioTrack } = useRadioPlayer();
 
   // --- Cinematic body fade + focus lane --------------------------------------
   const playbackFocus = usePlaybackFocusBody({
@@ -100,7 +100,7 @@ export function AppShell({ children }: AppShellProps) {
 
   // --- Derived layout flags --------------------------------------------------
   const radioShellActive = isRadioShellActive(
-    radioPlaying,
+    hasRadioPlaybackSession,
     Boolean(radioNowPlaying),
     radioUiMounted,
   );
