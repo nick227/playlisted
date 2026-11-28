@@ -8,19 +8,22 @@ export type PlaybackFocusBodyFadeContext = {
   radioStageVisible: boolean;
   /** Radio audio is actually playing (a loaded-but-paused station never fades the page). */
   radioPlaying: boolean;
+  /** Full theatre is mounted and can own the listening viewport. */
+  theatreActive?: boolean;
 };
 
-/**
- * Page policy only: artwork and subtitle preferences never control UI visibility.
- * Home is a scrolling feed, so the inactivity fade + focus lanes run only while
- * radio is playing with its section on stage; paused radio, site-track playback,
- * or scrolling down to charts/library keeps the body visible.
- */
+/** Keep editing and utility pages visible; theatre may take over listening pages. */
 export function getPlaybackFocusBodyFadeConfig(
   pathname: string,
-  { radioStageVisible, radioPlaying }: PlaybackFocusBodyFadeContext,
+  { radioStageVisible, radioPlaying, theatreActive = false }: PlaybackFocusBodyFadeContext,
 ): PlaybackFocusBodyFadeConfig {
   const path = pathname.replace(/\/+$/, "") || "/";
+  if (theatreActive) {
+    const listeningPage = path === "/" || /^\/(search|songs|genres|artists|playlists)(\/|$)/.test(path) || /^\/@[^/]+(\/|$)/.test(path);
+    return listeningPage
+      ? { disabled: false, delayMs: path === "/search" ? 15000 : 5000 }
+      : { disabled: true };
+  }
   return path === "/" && radioStageVisible && radioPlaying
     ? { disabled: false, delayMs: 5000 }
     : { disabled: true };

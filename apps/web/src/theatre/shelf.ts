@@ -1,6 +1,6 @@
 /**
- * Full theatre is shelved. AppShell renders persistent song artwork directly;
- * page inactivity owns Radio's content fade independently of artwork.
- * Animated scenes, video backgrounds, and atmosphere FX remain disabled.
+ * Emergency switch for the full theatre runtime. Set true to fall back to
+ * persistent song artwork without animated scenes, video, or atmosphere FX.
+ * Focus lanes remain available in either mode.
  */
-export const THEATRE_SHELVED = true
+export const THEATRE_SHELVED = false

@@ -45,17 +45,14 @@ export function useTheatreMode() {
   async function toggleTheatreMode() {
     const nextEnabled = !theatreFxEnabled;
 
-    if (!nextEnabled) {
-      theatreController.setFxEnabled(false);
-      return;
-    }
-
-    if (!canEnterTheatre) return;
+    if (theatreLoading || (nextEnabled && !canEnterTheatre)) return;
 
     setTheatreLoading(true);
     try {
-      await theatreController.setFxEnabled(true);
-    } catch {
+      await theatreController.setFxEnabled(nextEnabled);
+    } catch (error) {
+      console.error("Unable to change theatre mode", error);
+    } finally {
       setTheatreLoading(false);
     }
   }

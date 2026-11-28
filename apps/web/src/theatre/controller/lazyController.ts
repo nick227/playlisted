@@ -275,7 +275,7 @@ class LazyTheatreController extends EventTarget {
     this._pendingFxEnabled = enabled
 
     if (this._real) {
-      this._real.setFxEnabled(enabled)
+      await this._real.setFxEnabled(enabled)
       return
     }
 
@@ -286,7 +286,7 @@ class LazyTheatreController extends EventTarget {
 
     if (this.state.canEnter) {
       const real = await this._load()
-      real.setFxEnabled(enabled)
+      await real.setFxEnabled(enabled)
     }
   }
 

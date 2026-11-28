@@ -18,16 +18,17 @@ import { playbackFocusTiming, playbackFocusUserActivityEnabled } from "@/lib/pla
 type PlayFocusArmReason = "initial" | "activity";
 
 type UsePlaybackFocusBodyOptions = {
-  /** A retained playback context, including paused/stopped playback. */
+  /** Audio is actively playing; paused playback keeps page controls visible. */
   playFocusActive: boolean;
   focusTrackKey: string;
   currentTimeMsRef: RefObject<number>;
   scrollContainerRef?: RefObject<HTMLElement | null>;
   pathname: string;
   search: string;
-  /** Homepage radio section is on screen — the only place the body fade runs. */
+  /** Homepage radio section is on screen (used by the artwork-only fallback). */
   radioStageVisible: boolean;
   radioPlaying: boolean;
+  theatreActive: boolean;
 };
 
 function isNativeInteractiveTarget(target: EventTarget | null): boolean {
@@ -64,6 +65,7 @@ export function usePlaybackFocusBody({
   search,
   radioStageVisible,
   radioPlaying,
+  theatreActive,
 }: UsePlaybackFocusBodyOptions) {
   const playbackFocusSuppressed = usePlaybackFocusSuppressed();
   const location = useLocation();
@@ -87,7 +89,7 @@ export function usePlaybackFocusBody({
   const [revealInteractionActive, setRevealInteractionActive] = useState(false);
   const [contentInputGuarded, setContentInputGuarded] = useState(false);
 
-  const fadeConfig = getPlaybackFocusBodyFadeConfig(pathname, { radioStageVisible, radioPlaying });
+  const fadeConfig = getPlaybackFocusBodyFadeConfig(pathname, { radioStageVisible, radioPlaying, theatreActive });
   const bodyFadeDisabled = fadeConfig.disabled;
   const customBodyDelayMs = fadeConfig.delayMs;
 

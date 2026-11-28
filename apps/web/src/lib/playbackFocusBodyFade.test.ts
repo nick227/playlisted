@@ -24,3 +24,17 @@ describe("page inactivity policy", () => {
     expect(getPlaybackFocusBodyFadeConfig(path, radioOnStage).disabled).toBe(true);
   });
 });
+
+
+describe("restored theatre focus policy", () => {
+  const theatre = { radioStageVisible: false, radioPlaying: false, theatreActive: true };
+  it.each(["/", "/songs", "/genres/rock", "/artists", "/playlists", "/@artist/album/song"])("allows site-track theatre on %s", (path) => {
+    expect(getPlaybackFocusBodyFadeConfig(path, theatre)).toEqual({ disabled: false, delayMs: 5000 });
+  });
+  it("gives search results more reading time", () => {
+    expect(getPlaybackFocusBodyFadeConfig("/search/", theatre)).toEqual({ disabled: false, delayMs: 15000 });
+  });
+  it.each(["/settings", "/admin/theatre", "/chat", "/studio/collections/123/edit", "/login", "/register", "/future-page"])("never hides utility page %s", (path) => {
+    expect(getPlaybackFocusBodyFadeConfig(path, theatre).disabled).toBe(true);
+  });
+});

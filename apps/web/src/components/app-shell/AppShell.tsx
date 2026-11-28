@@ -42,6 +42,7 @@ export function AppShell({ children }: AppShellProps) {
     artworkUrl,
     focusTrack,
     focusTrackKey,
+    playFocusActive,
     currentTimeMsRef,
     radioPlaying,
     radioNowPlaying,
@@ -50,14 +51,17 @@ export function AppShell({ children }: AppShellProps) {
   const { playerShellActive, currentTrack, togglePlay, skipNextTrack, playPreviousTrack } = useAudioPlayer();
   const { hasPlaybackSession: hasRadioPlaybackSession, radioUiMounted, togglePlayback: toggleRadioPlayback, skipRadioTrack } = useRadioPlayer();
 
+  const { theatreActive, theatreFxEnabled } = useTheatreMode();
+
   // --- Cinematic body fade + focus lane --------------------------------------
   const playbackFocus = usePlaybackFocusBody({
-    playFocusActive: Boolean(focusTrack),
+    playFocusActive,
     focusTrackKey,
     currentTimeMsRef,
     scrollContainerRef: mainRef,
     pathname: location.pathname,
     search: location.search,
+    theatreActive,
     radioStageVisible: radioUiMounted,
     radioPlaying,
   });
@@ -81,7 +85,6 @@ export function AppShell({ children }: AppShellProps) {
   // page; the reveal shield below only exists once chrome has idle-faded, so
   // this covers everywhere else. Disabled while the shield is up so a single
   // swipe isn't handled twice.
-  const { theatreActive, theatreFxEnabled } = useTheatreMode();
   useTheatreSkipGesture({
     enabled: !THEATRE_SHELVED && theatreActive && !playbackFocus.revealShieldVisible,
     onSkip: skipPlayback,
