@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 
 import { SiteTopTenSection } from "@/components/charts/SiteTopTenSection";
 import { HomeIntro } from "@/components/home/HomeIntro";
-import { WelcomeSection } from "@/components/home/WelcomeSection";
 import { LibraryFeedSection } from "@/components/library/LibraryFeedSection";
 import { PersonalFavoritesSection } from "@/components/library/PersonalFavoritesSection";
 import { RadioSection } from "@/components/radio/RadioSection";
@@ -28,7 +27,7 @@ function useHashSectionScroll() {
   }, [hash]);
 }
 
-/** Community introduction, radio, charts, favorites, and the library feed. */
+/** Radio, charts, favorites, the library feed, and community introduction. */
 export function HomePage() {
   usePageMeta({
     title: "Home",
@@ -38,7 +37,7 @@ export function HomePage() {
   // Wait for radio data so section hash links land at a stable position.
   // Last hook: suspending anywhere earlier would change the hook list between attempts.
   const { activeStationSlug } = useRadioPlayer();
-  // The artist intro fills the first viewport and is built from artists + songs.
+  // Warm the feed data before positioning section hash links.
   useHoldRouteUntilCached(
     libraryArtistsQueryOptions(),
     librarySongsQueryOptions(null),
@@ -48,9 +47,8 @@ export function HomePage() {
 
   return (
     <div className={`${LIBRARY_FEED_LAYOUT_CLASS} flex flex-col gap-10 md:gap-12`}>
-      <WelcomeSection />
-      <SiteTopTenSection />
       <RadioSection />
+      <SiteTopTenSection />
       <PersonalFavoritesSection />
       <LibraryFeedSection />
       <HomeIntro />
